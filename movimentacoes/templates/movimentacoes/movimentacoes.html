@@ -1,0 +1,18 @@
+<h1>Movimentações</h1>
+
+<table>
+    <tr>
+        <th>Data</th>
+        <th>Tipo</th>
+        <th>Item</th>
+        <th>Quantiade</th>
+    </tr>
+    {% for movimentacao in movimentacoes %}
+    <tr>
+        <td>{{ movimentacao.data }}</td>
+        <td>{{ movimentacao.tipo }}</td>
+        <td>{{ movimentacao.item }}</td>
+        <td>{{ movimentacao.quantidade }}</td>
+    </tr>
+    {% endfor %}
+</table>
