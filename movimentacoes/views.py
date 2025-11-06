@@ -8,10 +8,10 @@ from django.urls import reverse_lazy
 class CriarMovimentacao(CreateView):
     model = Movimentacao
     form_class = MovimentacaoForm
-    template_name = 'movimentacoes/'
+    template_name = 'movimentacoes/add.html'
     success_url = reverse_lazy('lista_movimentacoes')
 
 class ListarMovimentacao(ListView):
     model = Movimentacao
-    template_name = 'movimentacoes/'
+    template_name = 'movimentacoes/movimentacoes.html'
     context_object_name = 'movimentacoes'

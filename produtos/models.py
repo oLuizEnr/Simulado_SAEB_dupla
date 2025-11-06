@@ -6,3 +6,6 @@ class Produto(models.Model):
     peso = models.FloatField(null=False)
     tamanho = models.FloatField(null=False)
     material = models.TextField(null=False)
+
+    def __str__(self):
+        return f'{self.nome}'

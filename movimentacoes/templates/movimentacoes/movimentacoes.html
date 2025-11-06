@@ -1,4 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding-bottom: 60px;
+        /* Adiciona espaço para o rodapé fixo */
+        min-height: 90vh;
+    }
+
+    li {
+        list-style-type: none;
+        margin: 10px 0;
+        background-color: rgb(69, 69, 69);
+        width: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    h1 {
+        text-align: center;
+        color: #343a40;
+        margin-top: 20px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 10px;
+        background-color: #343a40;
+        color: white;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+
+    a:hover {
+        color: #b9b9b9;
+    }
+
+    /* --- ESTILOS NOVOS PARA ESTA PÁGINA --- */
+
+    /* "Miolo" branco para o conteúdo */
+    main {
+        background-color: white;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 80%;
+        max-width: 900px;
+        margin-top: 20px;
+    }
+
+    /* Tabela de Estoque */
+    .tabela-estoque {
+        width: 100%;
+        border-collapse: collapse;
+        /* Tira bordas duplas */
+        margin-top: 20px;
+    }
+
+    .tabela-estoque th,
+    .tabela-estoque td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .tabela-estoque th {
+        background-color: #eee;
+    }
+
+    /* O Alerta (ENTREGA 7) */
+    .alerta-estoque {
+        background-color: #ffebee;
+        /* Vermelho claro */
+        font-weight: bold;
+        color: #c62828;
+    }
+
+    /* Formulário de Movimentação */
+    .form-gestao {
+        display: flex;
+        gap: 15px;
+        /* Espaço entre os campos */
+        align-items: flex-end;
+        /* Alinha os campos e o botão */
+        margin-top: 15px;
+        flex-wrap: wrap;
+        /* Permite quebrar linha em telas pequenas */
+    }
+
+    .form-gestao div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-gestao label {
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+
+    .form-gestao select,
+    .form-gestao input,
+    .form-gestao button {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        height: 38px;
+        /* Altura fixa para alinhar */
+    }
+
+    .form-gestao button {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .form-gestao button:hover {
+        background-color: #218838;
+    }
+</style>
+
+<body>
+    <h1>Gestão de Estoque</h1>
+    <li><a href="{% url 'inicio' %}">Voltar</a></li>
+
+    <main>
+
+        <h3>Registrar Movimentação</h3>
+        <form method="POST" , class="form-gestao"></form>
+
+            <div>
+                <label for="produto">Produto:</label>
+                <select name="produto" id="produto" required>
+                    <option value="" disabled selected>Selecione um produto</option>
+                    <option value="produto1">Produto 1</option>
+                    <option value="produto2">Produto 2</option>
+                    <option value="produto3">Produto 3</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="tipo">Tipo:</label>
+                <select name="tipo" id="tipo" required>
+                    <option value="entrada">Entrada</option>
+                    <option value="saida">Saída</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="quantidade">Quantidade:</label>
+                <input type="number" , name="quantidade" id="quantidade" min="1" required>
+            </div>
+
+            <button type="submit">Registrar</button>
+        </form>
+
+        <hrstyle="margin: 20px 0;">
+
+        <h3>Estoque Atual</h3>
+
+        <table class="tablea-estoque">
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Item</th>
+                    <th>Quantidade</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                {% if produto.abaixo %}
+                <tr class="alerta-estoque">
+                    <td>Chave de Fenda</td>
+                    <td>8</td>
+                    <td>10</td>
+                    <td>Abaixo do mínimo!</td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </main>
+
+</body>
+
+<footer>
+    <p>&copy; 2025 - Todos direitos reservados ao Luiz e ao Leandro</p>
+
+</html>
+
 <h1>Movimentações</h1>
+<h2><a href="{% url 'criar_movimentacao' %}">Criar movimentação</a></h2>
 
 <table>
     <tr>
@@ -13,6 +237,8 @@
         <td>{{ movimentacao.tipo }}</td>
         <td>{{ movimentacao.item }}</td>
         <td>{{ movimentacao.quantidade }}</td>
+        {% empty %}
+        <p>Sem movimentações realizadas.</p>
     </tr>
     {% endfor %}
 </table>

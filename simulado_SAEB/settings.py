@@ -40,7 +40,7 @@ INSTALLED_APPS = [
 
     'produtos',
     'movimentacoes',
-    'usuarios'
+    'usuarios',
 ]
 
 MIDDLEWARE = [
@@ -72,6 +72,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'simulado_SAEB.wsgi.application'
 
+LOGIN_REDIRECT_URL = 'usuarios/'
+LOGOUT_REDIREC_URL = ''
+
+AUTH_USER_MODEL = 'usuarios.Usuario'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases

@@ -1,22 +1,185 @@
-<h1>Produtos</h1>
+<!DOCTYPE html>
+<html lang="en">
 
-<table>
-  <tr>
-    <th>Nome</th>
-    <th>Peso</th>
-    <th>Tamanho</th>
-    <th>Material</th>
-  </tr>
-  {% for produto in produtos %}
-  <tr>
-    <td>{{ produto.nome }}</td>
-    <td>{{ produto.peso }}</td>
-    <td>{{ produto.tamanho }}</td>
-    <td>{{ produto.material }}</td>
-    <td><a href="editar/{{ produto.pk }}">Editar</a></td>
-    <td><a href="deletar/{{ produto.pk }}">Excluir</a></td>
-  </tr>
-  {% endfor %}
-</table>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
 
-<a href="{% url 'criar_produto' %}">Criar produto</a>
+
+</head>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding-bottom: 60px;
+        min-height: 90vh;
+    }
+
+    li {
+        list-style-type: none;
+        margin: 10px 0;
+        background-color: rgb(69, 69, 69);
+        width: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    h1 {
+        text-align: center;
+        color: #343a40;
+        margin-top: 20px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 10px;
+        background-color: #343a40;
+        color: white;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+
+    a:hover {
+        color: #b9b9b9;
+    }
+
+    main {
+        background-color: white;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 80%;
+        max-width: 900px;
+        margin-top: 20px;
+    }
+
+    .tabela-estoque {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .tabela-estoque th,
+    .tabela-estoque td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .tabela-estoque th {
+        background-color: #eee;
+    }
+
+    .acao-editar {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .acao-excluir {
+        color: #dc3545;
+        text-decoration: none;
+        margin-left: 10px;
+    }
+
+    .form-busca {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+    .form-busca input {
+        flex-grow: 1;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .form-busca button {
+        padding: 0 15px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-adicionar {
+        padding: 10px 15px;
+        background-color: #28a745;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+</style>
+
+
+<body>
+
+    <h1>Produtos Cadastrados</h1>
+    <li><a href="{% url 'inicio' %}">Voltar</a></li>
+
+    <main>
+
+        <a href="{% url 'criar_produto' %}" class="btn-adicionar">Adicionar Novo Produto</a>
+
+                <form method="GET" class="form-busca"></form>
+            <input type="text" name="busca" placeholder="Buscar produto...">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <table class="tabela-estoque">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Peso</th>
+                    <th>Tamanho</th>
+                    <th>Material</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.nome }}</td>
+                    <td>{{ produto.peso }}</td>
+                    <td>{{ produto.tamanho }}</td>
+                    <td>{{ produto.material }}</td>
+                    <td>
+                        <a href="editar/{{ produto.pk }}" class="acao-editar">Editar</a>
+                        <a href="deletar/{{ produto.pk }}" class="acao-excluir">Excluir</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+
+<footer>
+    <p>&copy; 2025 - Todos direitos reservados ao Luiz e ao Leandro</p>
+</footer>
+
+</html>

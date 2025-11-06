@@ -3,5 +3,7 @@
 <form action="" method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="button">Criar</button>
+    <button type="submit">Criar</button>
 </form>
+
+<a href="{% url 'lista_movimentacoes' %}">Cancelar</a>
