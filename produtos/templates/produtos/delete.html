@@ -1,9 +1,169 @@
-<h1>Deletar produtos</h1>
+<!DOCTYPE html>
+<html lang="en">
 
-<form action="" method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Excluir</button>
-</form>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto</title>
+</head>
 
-<a href="{% url 'lista_produtos' %}">Cancelar</a>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding-bottom: 60px;
+        min-height: 90vh;
+    }
+
+    li {
+        list-style-type: none;
+        margin: 10px 0;
+        background-color: rgb(69, 69, 69);
+        width: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    a {
+        text-decoration: none;
+        color: #8f8f8f;
+        font-weight: bold;
+    }
+
+    h1 {
+        text-align: center;
+        color: #343a40;
+        margin-top: 20px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 10px;
+        background-color: #343a40;
+        color: white;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    main {
+        background-color: white;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 80%;
+        max-width: 900px;
+        margin-top: 20px;
+    }
+
+    .tabela-estoque {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .tabela-estoque th,
+    .tabela-estoque td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .tabela-estoque th {
+        background-color: #eee;
+    }
+
+    .acao-editar {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .acao-excluir {
+        color: #dc3545;
+        text-decoration: none;
+        margin-left: 10px;
+    }
+
+    .form-produto div {
+        margin-bottom: 15px;
+    }
+
+    .form-produto label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .form-produto input[type="text"],
+    .form-produto input[type="number"],
+    .form-produto textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .form-produto textarea {
+        height: 80px;
+    }
+
+    .form-produto button {
+        padding: 10px 15px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .form-busca {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+    .form-busca input {
+        flex-grow: 1;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .form-busca button {
+        padding: 0 15px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+</style>
+
+<body>
+    <h1>Deletar produtos</h1>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Excluir</button>
+    </form>
+
+    <a href="{% url 'lista_produtos' %}">Cancelar</a>
+</body>
+
+<footer>
+    <p>&copy; 2025 - Todos direitos reservados ao Luiz e ao Leandro</p>
+</footer>
+
+</html>

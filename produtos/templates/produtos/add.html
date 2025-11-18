@@ -52,6 +52,7 @@
         color: white;
         position: fixed;
         bottom: 0;
+        left: 0;
         width: 100%;
     }
 
@@ -154,40 +155,23 @@
 </style>
 
 <body>
-        <h1>Cadastro de Produtos</h1>
-        <li><a href="{% url 'inicio' %}">Voltar</a></li>
+    <h1>Cadastro de Produtos</h1>
+    <li><a href="{% url 'lista_produtos' %}">Cancelar</a></li>
 
-        <main>
+    <main>
 
         <h3>Novo Produto</h3>
 
         <form method="POST" class="form-produto">
             {% csrf_token %}
             {{ form.as_p }}
-            <div>
-                <label for="nome">Nome do Produto:</label>
-                <input type="text" name="nome" id="nome" required>
-            </div>
-
-            <div>
-                <label for="descricao">Descrição:</label>
-                <textarea name="descricao" id="descricao"></textarea>
-            </div>
-
-            <div>
-                <label for="estoque_minimo">Estoque Mínimo:</label>
-                <input type="number" name="estoque_minimo" id="estoque_minimo" min="0" required>
-            </div>
-
             <button type="submit">Salvar Produto</button>
         </form>
-
-        <hr style="margin: 30px 0;">
 
 </body>
 
 <footer>
-        <p>&copy; 2025 - Todos direitos reservados ao Luiz e ao Leandro</p>
+    <p>&copy; 2025 - Todos direitos reservados ao Luiz e ao Leandro</p>
 </footer>
 
 </html>

@@ -1,15 +1,19 @@
-from django.shortcuts import render
-from django.views.generic import CreateView
-from .models import Usuario
-from .forms import UsuarioForm
-from django.urls import reverse_lazy
+from django.shortcuts import render, redirect
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
-class CriarUsuario(CreateView):
-    model = Usuario
-    form_class = UsuarioForm
-    template_name = 'usuarios/add.html'
-    success_url = reverse_lazy('login')
+def register(request):
+    if request.method == 'POST':
+        form  = UserCreationForm(request.POST)
+        if form.is_valid:
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
 
-def inicio(request):
-    return render(request, 'usuarios/inicio.html')
+    return render(request, 'registration/register.html', {'form': form})
+
+@login_required
+def home(request):
+    return render(request, 'home.html')

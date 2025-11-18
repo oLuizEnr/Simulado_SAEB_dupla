@@ -1,9 +1,168 @@
-<h1>Adicionar movimentação</h1>
+<!DOCTYPE html>
+<html lang="en">
 
-<form action="" method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Criar</button>
-</form>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
 
-<a href="{% url 'lista_movimentacoes' %}">Cancelar</a>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding-bottom: 60px;
+        /* Adiciona espaço para o rodapé fixo */
+        min-height: 90vh;
+    }
+
+    li {
+        list-style-type: none;
+        margin: 10px 0;
+        background-color: rgb(69, 69, 69);
+        width: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    h1 {
+        text-align: center;
+        color: #343a40;
+        margin-top: 20px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 10px;
+        background-color: #343a40;
+        color: white;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+
+    a:hover {
+        color: #b9b9b9;
+    }
+
+    /* --- ESTILOS NOVOS PARA ESTA PÁGINA --- */
+
+    /* "Miolo" branco para o conteúdo */
+    main {
+        background-color: white;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 80%;
+        max-width: 900px;
+        margin-top: 20px;
+    }
+
+    /* Tabela de Estoque */
+    .tabela-estoque {
+        width: 100%;
+        border-collapse: collapse;
+        /* Tira bordas duplas */
+        margin-top: 20px;
+    }
+
+    .tabela-estoque th,
+    .tabela-estoque td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .tabela-estoque th {
+        background-color: #eee;
+    }
+
+    /* O Alerta (ENTREGA 7) */
+    .alerta-estoque {
+        background-color: #ffebee;
+        /* Vermelho claro */
+        font-weight: bold;
+        color: #c62828;
+    }
+
+    /* Formulário de Movimentação */
+    .form-gestao {
+        display: flex;
+        gap: 15px;
+        /* Espaço entre os campos */
+        align-items: flex-end;
+        /* Alinha os campos e o botão */
+        margin-top: 15px;
+        flex-wrap: wrap;
+        /* Permite quebrar linha em telas pequenas */
+    }
+
+    .form-gestao div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-gestao label {
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+
+    .form-gestao select,
+    .form-gestao input,
+    .form-gestao button {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        height: 38px;
+        /* Altura fixa para alinhar */
+    }
+
+    .form-gestao button {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .form-gestao button:hover {
+        background-color: #218838;
+    }
+</style>
+
+<body>
+
+    <main>
+        <h1>Adicionar movimentação</h1>
+
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <a href="{% url 'estoque' %}">Cancelar</a>
+    </main>
+    
+    <li><a href="{% url 'estoque' %}">Cancelar</a></li>
+
+</body>
+
+<footer>
+    <p>&copy; 2025 - Todos direitos reservados ao Luiz e ao Leandro</p>
+
+</html>

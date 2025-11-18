@@ -146,70 +146,26 @@
 
 <body>
     <h1>Gestão de Estoque</h1>
-    <li><a href="{% url 'inicio' %}">Voltar</a></li>
+    <li><a href="{% url 'estoque' %}">Voltar</a></li>
 
     <main>
+        <h1>Histórico de Movimentações</h1>
 
-        <h3>Registrar Movimentação</h3>
-        <form method="POST" , class="form-gestao"></form>
-
-            <div>
-                <label for="produto">Produto:</label>
-                <select name="produto" id="produto" required>
-                    <option value="" disabled selected>Selecione um produto</option>
-                    <option value="produto1">Produto 1</option>
-                    <option value="produto2">Produto 2</option>
-                    <option value="produto3">Produto 3</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="tipo">Tipo:</label>
-                <select name="tipo" id="tipo" required>
-                    <option value="entrada">Entrada</option>
-                    <option value="saida">Saída</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="quantidade">Quantidade:</label>
-                <input type="number" , name="quantidade" id="quantidade" min="1" required>
-            </div>
-
-            <button type="submit">Registrar</button>
-        </form>
-
-        <hrstyle="margin: 20px 0;">
-
-        <h3>Estoque Atual</h3>
-
-        <table class="tablea-estoque">
-            <thead>
-                <tr>
-                    <th>Tipo</th>
-                    <th>Item</th>
-                    <th>Quantidade</th>
-                    <th>Data</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for produto in produtos %}
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                {% if produto.abaixo %}
-                <tr class="alerta-estoque">
-                    <td>Chave de Fenda</td>
-                    <td>8</td>
-                    <td>10</td>
-                    <td>Abaixo do mínimo!</td>
-
-                </tr>
-                {% endfor %}
-            </tbody>
+        <table>
+            <tr>
+                <th>Tipo</th>
+                <th>Item</th>
+                <th>Quantiade</th>
+                <th>Data</th>
+            </tr>
+            {% for movimentacao in movimentacoes %}
+            <tr>
+                <td>{{ movimentacao.tipo }}</td>
+                <td>{{ movimentacao.item }}</td>
+                <td>{{ movimentacao.quantidade }}</td>
+                <td>{{ movimentacao.data }}</td>
+            </tr>
+            {% endfor %}
         </table>
 
     </main>
@@ -220,25 +176,3 @@
     <p>&copy; 2025 - Todos direitos reservados ao Luiz e ao Leandro</p>
 
 </html>
-
-<h1>Movimentações</h1>
-<h2><a href="{% url 'criar_movimentacao' %}">Criar movimentação</a></h2>
-
-<table>
-    <tr>
-        <th>Data</th>
-        <th>Tipo</th>
-        <th>Item</th>
-        <th>Quantiade</th>
-    </tr>
-    {% for movimentacao in movimentacoes %}
-    <tr>
-        <td>{{ movimentacao.data }}</td>
-        <td>{{ movimentacao.tipo }}</td>
-        <td>{{ movimentacao.item }}</td>
-        <td>{{ movimentacao.quantidade }}</td>
-        {% empty %}
-        <p>Sem movimentações realizadas.</p>
-    </tr>
-    {% endfor %}
-</table>

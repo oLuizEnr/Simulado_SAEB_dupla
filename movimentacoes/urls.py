@@ -1,7 +1,8 @@
 from django.urls import path
-from .views import CriarMovimentacao, ListarMovimentacao
+from .views import CriarMovimentacao, ListarMovimentacao, estoque
 
 urlpatterns = [
-    path('', ListarMovimentacao.as_view(), name='lista_movimentacoes'),
+    path('historico/', ListarMovimentacao.as_view(), name='lista_movimentacoes'),
     path('criar/', CriarMovimentacao.as_view(), name='criar_movimentacao'),
+    path('', estoque, name='estoque'),
 ]
