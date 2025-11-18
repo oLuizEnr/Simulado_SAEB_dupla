@@ -157,6 +157,7 @@
                     <th>Peso</th>
                     <th>Tamanho</th>
                     <th>Material</th>
+                    <th>Estoque Mínimo</th>
                     <th>Ações</th>
                 </tr>
             </thead>
@@ -167,6 +168,7 @@
                     <td>{{ produto.peso }}</td>
                     <td>{{ produto.tamanho }}</td>
                     <td>{{ produto.material }}</td>
+                    <td>{{ produto.estoque_minimo }}</td>
                     <td>
                         <a href="editar/{{ produto.pk }}" class="acao-editar">Editar</a>
                         <a href="deletar/{{ produto.pk }}" class="acao-excluir">Excluir</a>

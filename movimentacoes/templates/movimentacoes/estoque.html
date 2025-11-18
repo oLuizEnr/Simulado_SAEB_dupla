@@ -142,6 +142,11 @@
     .form-gestao button:hover {
         background-color: #218838;
     }
+
+    .insuficiente {
+        color: #c62828;
+        background-color: #eccb0c;
+    }
 </style>
 
 <body>
@@ -159,13 +164,19 @@
                 <tr>
                     <th>Nome</th>
                     <th>Estoque Atual</th>
+                    <th>Estoque Mínimo</th>
                 </tr>
             </thead>
             <tbody>
                 {% for produto in estoque %}
                 <tr>
                     <td>{{ produto.nome }}</td>
+                    {% if produto.qtde_atual < produto.estoque_minimo %}
+                    <td class="insuficiente">{{ produto.qtde_atual }}</td>
+                    {% else %}
                     <td>{{ produto.qtde_atual }}</td>
+                    {% endif %}
+                    <td>{{ produto.estoque_minimo }}</td>
                 </tr>
                 {% endfor %}
             </tbody>

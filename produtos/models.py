@@ -7,6 +7,7 @@ class Produto(models.Model):
     peso = models.FloatField(null=False)
     tamanho = models.FloatField(null=False)
     material = models.TextField(null=False)
+    estoque_minimo = models.IntegerField(null=False, default=0)
 
     def __str__(self):
         return f'{self.nome}'
